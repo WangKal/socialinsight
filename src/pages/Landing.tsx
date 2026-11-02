@@ -701,27 +701,28 @@ export default function Landing() {
             : '1px solid transparent',
         }}
       >
-        <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <div className="w-11 h-11 rounded-xl flex items-center justify-center shadow-lg shadow-primary/25 group-hover:shadow-primary/40 transition-shadow">
+        <div className="max-w-6xl mx-auto px-3 sm:px-6 py-3 sm:py-4 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-2 flex-shrink-0">
+            <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center shadow-lg shadow-primary/25 group-hover:shadow-primary/40 transition-shadow">
               <img
                 src="/images/SocialInsightLogo.png"
-                alt="Logo"
+                alt="SocialInsight"
+                className="w-full h-full object-contain"
               />
             </div>
 
             <span
-              className="font-semibold text-base tracking-tight"
+              className="hidden sm:inline font-semibold text-base tracking-tight"
               style={{ color: '#222222' }}
             >
               SocialInsight
             </span>
           </div>
 
-          <div className="flex items-center gap-4">
+          <div className="flex items-center justify-end gap-4 min-w-0">
             <a
               href="#capabilities"
-              className="text-sm font-medium"
+              className="hidden lg:inline-flex text-sm font-medium"
               style={{ color: '#888888' }}
             >
               Platform
@@ -729,13 +730,13 @@ export default function Landing() {
 
             <a
               href="#audiences"
-              className="text-sm font-medium"
+              className="hidden lg:inline-flex text-sm font-medium"
               style={{ color: '#888888' }}
             >
               Who We Serve
             </a>
 
-            <div className="flex items-center gap-3">
+            <div className="flex items-center">
               <AuthButtons />
             </div>
           </div>
