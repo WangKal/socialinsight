@@ -3,6 +3,7 @@ import { AuthButtons } from "@/components/AuthButtons";
 import { useAuth } from "@/hooks/use-auth";
 import { Link, useNavigate } from "react-router-dom";
 import BookConsultation from "@/components/BookConsultation";
+import { MobileBrand } from "@/components/MobileBrand";
 // ─── Data ───────────────────────────────────────────────────────────────────
 
 const problems = [
@@ -276,7 +277,7 @@ function DataPulse() {
 
 function Hero({ onRequestDemo }: { onRequestDemo: () => void }) {
   return (
-    <section className="min-h-screen flex items-center pt-20" style={{ backgroundColor: '#F7F7F7' }}>
+    <section className="safe-landing-content min-h-screen flex items-center" style={{ backgroundColor: '#F7F7F7' }}>
       <div className="max-w-6xl mx-auto px-6 py-24 w-full">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
           {/* Left: copy */}
@@ -690,7 +691,7 @@ export default function Landing() {
 
     return (
       <nav
-        className="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
+        className="safe-header fixed top-0 left-0 right-0 z-50 transition-all duration-300"
         style={{
           backgroundColor: scrolled
             ? 'rgba(247,247,247,0.95)'
@@ -701,23 +702,8 @@ export default function Landing() {
             : '1px solid transparent',
         }}
       >
-        <div className="max-w-6xl mx-auto px-3 sm:px-6 py-3 sm:py-4 flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2 flex-shrink-0">
-            <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center shadow-lg shadow-primary/25 group-hover:shadow-primary/40 transition-shadow">
-              <img
-                src="/images/SocialInsightLogo.png"
-                alt="SocialInsight"
-                className="w-full h-full object-contain"
-              />
-            </div>
-
-            <span
-              className="hidden sm:inline font-semibold text-base tracking-tight"
-              style={{ color: '#222222' }}
-            >
-              SocialInsight
-            </span>
-          </div>
+        <div className="safe-header-content max-w-6xl mx-auto py-3 sm:py-4 flex items-center justify-between gap-3">
+          <MobileBrand />
 
           <div className="flex items-center justify-end gap-4 min-w-0">
             <a

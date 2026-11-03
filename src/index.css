@@ -142,6 +142,36 @@
 }
 
 @layer utilities {
+  .safe-header {
+    padding-top: env(safe-area-inset-top);
+  }
+
+  .safe-header-content {
+    padding-left: max(0.75rem, env(safe-area-inset-left));
+    padding-right: max(0.75rem, env(safe-area-inset-right));
+  }
+
+  .safe-landing-content {
+    padding-top: calc(5rem + env(safe-area-inset-top));
+  }
+
+  .safe-app-content {
+    padding-top: calc(4rem + env(safe-area-inset-top));
+  }
+
+  @media (min-width: 640px) {
+    .safe-header-content {
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .safe-app-content {
+      padding-top: 0;
+    }
+  }
+
   .text-gradient {
     @apply bg-clip-text text-transparent;
     background-image: var(--gradient-hero);

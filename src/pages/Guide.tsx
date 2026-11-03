@@ -27,6 +27,7 @@ import {
   ChevronUp
 } from "lucide-react";
 import { AuthButtons } from "@/components/AuthButtons";
+import { MobileBrand } from "@/components/MobileBrand";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -310,19 +311,9 @@ const { user} = useAuth();
     <div className="min-h-screen bg-background">
      
       {/* Header */}
-      <header className="border-b border-border/50 bg-background/80 backdrop-blur-xl sticky top-0 z-50">
-        <div className="container mx-auto px-6 py-4 flex items-center justify-between">
-          <div className="flex items-center gap-3 group cursor-pointer">
-            <div className="relative">
-              <div className="w-11 h-11 rounded-xl  flex items-center justify-center shadow-lg shadow-primary/25 group-hover:shadow-primary/40 transition-shadow">
-              <img src="/images/SocialInsightLogo.png" alt="Logo" /> </div>
-              <div className="absolute -top-1 -right-1 w-3 h-3 bg-success rounded-full animate-pulse" />
-            </div>
-            <div>
-              <span className="text-xl font-bold text-foreground">SocialInsight</span>
-              <span className="block text-[10px] text-muted-foreground -mt-1">Analytics Platform</span>
-            </div>
-          </div>
+      <header className="safe-header border-b border-border/50 bg-background/80 backdrop-blur-xl sticky top-0 z-50">
+        <div className="safe-header-content container mx-auto py-3 sm:py-4 flex items-center justify-between gap-3">
+          <MobileBrand />
           <nav className="hidden md:flex items-center gap-8">
             <a href="/" className="text-muted-foreground hover:text-foreground transition-colors relative group">
               Home
@@ -334,7 +325,7 @@ const { user} = useAuth();
             </a>
             
           </nav>
-          <div className="flex items-center gap-3">
+          <div className="flex items-center min-w-0">
             <AuthButtons/>
           </div>
         </div>

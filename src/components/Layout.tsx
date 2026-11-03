@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
+import { MobileBrand } from "@/components/MobileBrand";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -199,16 +200,9 @@ export function Layout({ children }: LayoutProps) {
       </aside>
 
       {/* Mobile Header */}
-      <div className="lg:hidden fixed top-0 left-0 right-0 z-50 bg-card/95 backdrop-blur-xl border-b border-border">
-        <div className="flex items-center justify-between p-4">
-          <div className="flex items-center gap-3">
-            <img
-              src="/images/SocialInsightLogo.png"
-              alt="SocialInsight"
-              className="w-9 h-9 rounded-lg object-contain"
-            />
-            <h1 className="text-lg font-bold text-foreground">SocialInsight</h1>
-          </div>
+      <div className="safe-header lg:hidden fixed top-0 left-0 right-0 z-50 bg-card/95 backdrop-blur-xl border-b border-border">
+        <div className="safe-header-content flex items-center justify-between py-3">
+          <MobileBrand />
 
           <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
             <SheetTrigger asChild>
@@ -220,13 +214,8 @@ export function Layout({ children }: LayoutProps) {
               <div className="flex flex-col h-full">
                 <div className="p-6 border-b border-border">
                   <div className="flex items-center gap-3">
-                    <img
-                      src="/images/SocialInsightLogo.png"
-                      alt="SocialInsight"
-                      className="w-11 h-11 rounded-xl object-contain"
-                    />
+                    <MobileBrand />
                     <div>
-                      <h1 className="text-xl font-bold text-foreground">SocialInsight</h1>
                       <p className="text-xs text-muted-foreground">Ground-truth intelligence</p>
                     </div>
                   </div>
@@ -251,7 +240,7 @@ export function Layout({ children }: LayoutProps) {
       </div>
 
       {/* Main Content */}
-      <main className="flex-1 overflow-auto lg:pt-0 pt-16 bg-background">
+      <main className="safe-app-content flex-1 overflow-auto bg-background">
         {children}
          <PageSwitcher />
       </main>
