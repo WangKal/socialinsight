@@ -722,6 +722,14 @@ export default function Landing() {
               Who We Serve
             </a>
 
+            <Link
+              to="/blog"
+              className="hidden lg:inline-flex text-sm font-medium"
+              style={{ color: '#888888' }}
+            >
+              Insights
+            </Link>
+
             <div className="flex items-center">
               <AuthButtons />
             </div>

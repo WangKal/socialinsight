@@ -18,6 +18,7 @@ import ResetPassword from "./pages/ResetPassword";
 import GeneralAnalysis from "./pages/GeneralAnalysis";
 import Terms from "./pages/Terms";
 import Guide from "./pages/Guide";
+import Blog from "./pages/Blog";
 import NotFound from "./pages/NotFound";
 
 import AdminPromos from "./pages/AdminPromos";
@@ -48,6 +49,8 @@ function AppRoutes() {
      
       <Route path="/terms" element={<Terms />} />
       <Route path="/guide" element={<Guide />} />
+      <Route path="/blog" element={<Blog />} />
+      <Route path="/blog/:slug" element={<Blog />} />
       <Route path="/reset-password" element={<ResetPassword />} />
 
       {/* MAIN APP */}
