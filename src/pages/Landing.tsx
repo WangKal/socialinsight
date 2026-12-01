@@ -4,6 +4,7 @@ import { useAuth } from "@/hooks/use-auth";
 import { Link, useNavigate } from "react-router-dom";
 import BookConsultation from "@/components/BookConsultation";
 import { MobileBrand } from "@/components/MobileBrand";
+import { ArrowRight, Check, Chrome, Download } from "lucide-react";
 // ─── Data ───────────────────────────────────────────────────────────────────
 
 const problems = [
@@ -612,52 +613,126 @@ function FooterCTA({
   const currentYear = new Date().getFullYear()
 
   return (
-    <section className="py-28" style={{ backgroundColor: '#222222' }}>
-      <div className="max-w-6xl mx-auto px-6 text-center flex flex-col items-center gap-8">
-        <div
-          className="w-12 h-12 rounded-full flex items-center justify-center text-lg font-bold text-white"
-          style={{ backgroundColor: '#C2622A' }}
-        >
-          S
+    <footer className="overflow-hidden" style={{ backgroundColor: '#222222' }}>
+      <div className="max-w-6xl mx-auto px-6 pt-20 lg:pt-24">
+        <div className="grid grid-cols-1 lg:grid-cols-[1.05fr_0.95fr] rounded-3xl overflow-hidden border" style={{ borderColor: '#3A3A3A' }}>
+          <div className="p-8 sm:p-12 lg:p-14 flex flex-col justify-center">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] mb-5" style={{ color: '#E8835A' }}>
+              Turn conversation into clarity
+            </p>
+            <h2
+              className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-[1.08]"
+              style={{ color: '#F7F7F7' }}
+            >
+              Listen beyond the surface.
+            </h2>
+            <p className="text-base sm:text-lg leading-relaxed mt-5 max-w-xl" style={{ color: '#AAAAAA' }}>
+              Understand the audiences, perceptions and narratives influencing your organisation.
+            </p>
+            <button
+              type="button"
+              onClick={onBookConsultation}
+              className="self-start mt-8 inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-sm font-semibold transition-all duration-200 hover:opacity-90 active:scale-95"
+              style={{ backgroundColor: '#C2622A', color: '#FFFFFF' }}
+            >
+              Request a Product Demonstration
+              <ArrowRight size={16} />
+            </button>
+          </div>
+
+          <div className="relative p-5 sm:p-7" style={{ backgroundColor: '#2A2A2A' }}>
+            <div className="absolute -right-20 -top-20 w-56 h-56 rounded-full border" style={{ borderColor: 'rgba(194,98,42,0.3)' }} />
+            <div className="absolute -right-8 -top-8 w-36 h-36 rounded-full border" style={{ borderColor: 'rgba(232,131,90,0.25)' }} />
+
+            <div className="relative h-full rounded-2xl p-7 sm:p-9 flex flex-col justify-between" style={{ backgroundColor: '#F7F7F7' }}>
+              <div>
+                <div className="flex items-center justify-between gap-4">
+                  <div className="w-11 h-11 rounded-xl flex items-center justify-center" style={{ backgroundColor: '#FFF0E8', color: '#C2622A' }}>
+                    <Chrome size={22} />
+                  </div>
+                  <span className="text-[10px] font-bold uppercase tracking-[0.16em] px-3 py-1.5 rounded-full" style={{ backgroundColor: '#E8F4EC', color: '#34754B' }}>
+                    Chrome ready
+                  </span>
+                </div>
+
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] mt-8" style={{ color: '#C2622A' }}>
+                  Browser extension
+                </p>
+                <h3 className="text-2xl sm:text-3xl font-bold mt-3 leading-tight" style={{ color: '#222222' }}>
+                  Capture public conversations as you browse.
+                </h3>
+                <p className="text-sm leading-relaxed mt-4" style={{ color: '#666666' }}>
+                  Download the SocialInsight Chrome extension to collect supported posts and replies, then analyse them in your workspace.
+                </p>
+
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-7">
+                  {['Download ZIP', 'Unzip the folder', 'Load unpacked'].map((step, index) => (
+                    <div key={step} className="flex sm:flex-col items-center sm:items-start gap-3 p-3 rounded-xl border" style={{ borderColor: '#E5E5E5', backgroundColor: '#FFFFFF' }}>
+                      <span className="w-6 h-6 shrink-0 rounded-full flex items-center justify-center text-[10px] font-bold" style={{ backgroundColor: '#FFF0E8', color: '#C2622A' }}>
+                        {index + 1}
+                      </span>
+                      <span className="text-[11px] font-semibold leading-snug" style={{ color: '#555555' }}>{step}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <a
+                href="/socialinsight-chrome-extension.zip"
+                download
+                className="mt-8 w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-sm font-semibold transition-all duration-200 hover:opacity-90 active:scale-[0.99]"
+                style={{ backgroundColor: '#222222', color: '#FFFFFF' }}
+              >
+                <Download size={16} />
+                Download Chrome Extension
+              </a>
+              <p className="mt-3 text-center text-[10px] leading-relaxed" style={{ color: '#888888' }}>
+                After unzipping, open chrome://extensions, enable Developer mode and select “Load unpacked”.
+              </p>
+            </div>
+          </div>
         </div>
 
-        <h2
-          className="text-4xl lg:text-5xl font-bold tracking-tight max-w-2xl leading-tight"
-          style={{ color: '#F7F7F7' }}
-        >
-          The conversation is happening. Are you listening beyond the surface?
-        </h2>
+        <div className="grid grid-cols-1 md:grid-cols-[1.6fr_0.7fr_0.7fr] gap-10 py-14 lg:py-16">
+          <div className="max-w-sm">
+            <div className="flex items-center gap-3">
+              <img src="/images/SocialInsightLogo.png" alt="" className="w-10 h-10 rounded-xl object-contain" />
+              <span className="text-lg font-semibold tracking-tight" style={{ color: '#F7F7F7' }}>SocialInsight</span>
+            </div>
+            <p className="text-sm leading-relaxed mt-5" style={{ color: '#888888' }}>
+              An audience intelligence engine for understanding public conversations, sentiment and emerging narratives.
+            </p>
+            <div className="flex items-center gap-2 mt-5 text-xs" style={{ color: '#AAAAAA' }}>
+              <Check size={14} style={{ color: '#C2622A' }} />
+              Built for evidence-led decisions
+            </div>
+          </div>
 
-        <p className="text-lg max-w-xl" style={{ color: '#AAAAAA' }}>
-          Gain a deeper understanding of the audiences, perceptions and narratives influencing your organisation.
-        </p>
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] mb-5" style={{ color: '#F7F7F7' }}>Explore</p>
+            <div className="flex flex-col items-start gap-3 text-sm" style={{ color: '#999999' }}>
+              <a href="#capabilities" className="transition-colors hover:text-white">Platform</a>
+              <a href="#audiences" className="transition-colors hover:text-white">Who We Serve</a>
+              <Link to="/blog" className="transition-colors hover:text-white">Insights</Link>
+            </div>
+          </div>
 
-        <button
-          type="button"
-          onClick={onBookConsultation}
-          className="px-8 py-4 rounded-full text-sm font-semibold transition-all duration-200 hover:opacity-90 active:scale-95"
-          style={{
-            backgroundColor: '#C2622A',
-            color: '#FFFFFF',
-          }}
-        >
-          Request a Product Demonstration
-        </button>
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] mb-5" style={{ color: '#F7F7F7' }}>Get started</p>
+            <div className="flex flex-col items-start gap-3 text-sm" style={{ color: '#999999' }}>
+              <Link to="/auth" className="transition-colors hover:text-white">Sign in</Link>
+              <button type="button" onClick={onBookConsultation} className="transition-colors hover:text-white">Request a demo</button>
+              <a href="/socialinsight-chrome-extension.zip" download className="transition-colors hover:text-white">Chrome extension</a>
+            </div>
+          </div>
+        </div>
 
-        <p
-          className="text-xs text-center"
-          style={{ color: '#999999' }}
-        >
-          © {currentYear} SocialInsight. All rights reserved.{' '}
-          <a
-            href="/terms"
-            className="underline hover:opacity-80"
-          >
-            Terms & Conditions
-          </a>
-        </p>
+        <div className="py-6 border-t flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs" style={{ borderColor: '#3A3A3A', color: '#777777' }}>
+          <p>© {currentYear} SocialInsight. All rights reserved.</p>
+          <Link to="/terms" className="transition-colors hover:text-white">Terms & Conditions</Link>
+        </div>
       </div>
-    </section>
+    </footer>
   )
 }
 
