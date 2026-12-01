@@ -678,8 +678,7 @@ function FooterCTA({
               </div>
 
               <a
-                href="/socialinsight-chrome-extension.zip"
-                download
+                href="/downloads/socialinsight-chrome-extension.zip"
                 className="mt-8 w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-sm font-semibold transition-all duration-200 hover:opacity-90 active:scale-[0.99]"
                 style={{ backgroundColor: '#222222', color: '#FFFFFF' }}
               >
@@ -722,14 +721,17 @@ function FooterCTA({
             <div className="flex flex-col items-start gap-3 text-sm" style={{ color: '#999999' }}>
               <Link to="/auth" className="transition-colors hover:text-white">Sign in</Link>
               <button type="button" onClick={onBookConsultation} className="transition-colors hover:text-white">Request a demo</button>
-              <a href="/socialinsight-chrome-extension.zip" download className="transition-colors hover:text-white">Chrome extension</a>
+              <a href="/downloads/socialinsight-chrome-extension.zip" className="transition-colors hover:text-white">Chrome extension</a>
             </div>
           </div>
         </div>
 
         <div className="py-6 border-t flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs" style={{ borderColor: '#3A3A3A', color: '#777777' }}>
           <p>© {currentYear} SocialInsight. All rights reserved.</p>
-          <Link to="/terms" className="transition-colors hover:text-white">Terms & Conditions</Link>
+          <div className="flex items-center gap-5">
+            <Link to="/privacy" className="transition-colors hover:text-white">Privacy Policy</Link>
+            <Link to="/terms" className="transition-colors hover:text-white">Terms & Conditions</Link>
+          </div>
         </div>
       </div>
     </footer>

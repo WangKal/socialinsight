@@ -48,6 +48,7 @@ function AppRoutes() {
       <Route path="/general-analysis" element={<GeneralAnalysis />} />
      
       <Route path="/terms" element={<Terms />} />
+      <Route path="/privacy" element={<Terms />} />
       <Route path="/guide" element={<Guide />} />
       <Route path="/blog" element={<Blog />} />
       <Route path="/blog/:slug" element={<Blog />} />
