@@ -4,6 +4,7 @@ import { useAuth } from "@/hooks/use-auth";
 import { Link, useNavigate } from "react-router-dom";
 import BookConsultation from "@/components/BookConsultation";
 import { MobileBrand } from "@/components/MobileBrand";
+import { GuideDialog } from "@/components/GuideDialog";
 import { ArrowRight, Check, Chrome, Download } from "lucide-react";
 // ─── Data ───────────────────────────────────────────────────────────────────
 
@@ -611,6 +612,7 @@ function FooterCTA({
   onBookConsultation: () => void
 }) {
   const currentYear = new Date().getFullYear()
+  const [guideOpen, setGuideOpen] = useState(false)
 
   return (
     <footer className="overflow-hidden" style={{ backgroundColor: '#222222' }}>
@@ -677,14 +679,15 @@ function FooterCTA({
                 </div>
               </div>
 
-              <a
-                href="/downloads/socialinsight-chrome-extension.zip"
-                className="mt-8 w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-sm font-semibold transition-all duration-200 hover:opacity-90 active:scale-[0.99]"
+              <button
+                type="button"
+                onClick={() => setGuideOpen(true)}
+                className="mt-8 w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-sm font-semibold transition-all duration-200 hover:opacity-90 active:scale-[0.99] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C2622A]"
                 style={{ backgroundColor: '#222222', color: '#FFFFFF' }}
               >
                 <Download size={16} />
                 Download Chrome Extension
-              </a>
+              </button>
               <p className="mt-3 text-center text-[10px] leading-relaxed" style={{ color: '#888888' }}>
                 After unzipping, open chrome://extensions, enable Developer mode and select “Load unpacked”.
               </p>
@@ -721,7 +724,7 @@ function FooterCTA({
             <div className="flex flex-col items-start gap-3 text-sm" style={{ color: '#999999' }}>
               <Link to="/auth" className="transition-colors hover:text-white">Sign in</Link>
               <button type="button" onClick={onBookConsultation} className="transition-colors hover:text-white">Request a demo</button>
-              <a href="/downloads/socialinsight-chrome-extension.zip" className="transition-colors hover:text-white">Chrome extension</a>
+              <button type="button" onClick={() => setGuideOpen(true)} className="min-h-11 transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E8835A]">Chrome extension</button>
             </div>
           </div>
         </div>
@@ -734,6 +737,7 @@ function FooterCTA({
           </div>
         </div>
       </div>
+      <GuideDialog open={guideOpen} setOpen={setGuideOpen} />
     </footer>
   )
 }
