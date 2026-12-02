@@ -6,6 +6,30 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import { Button } from "@/components/ui/button";
 import { ArrowRight, ArrowLeft, Download, Link as LinkIcon } from "lucide-react";
 import { useAuth } from "@/hooks/use-auth";
+import installationScreenshot from "../../public/Screenshot1.png?url";
+import manualCaptureScreenshot from "../../public/Screenshot2.png?url";
+import automaticCaptureScreenshot from "../../public/Screenshot3.png?url";
+
+function GuideScreenshot({ src, alt }: { src: string; alt: string }) {
+  const [failed, setFailed] = useState(false);
+
+  return (
+    <figure className="min-w-0 w-full">
+      {failed ? (
+        <p role="status" className="p-4 text-sm text-gray-700">
+          Screenshot unavailable. Follow the written instructions above to continue.
+        </p>
+      ) : (
+        <img
+          className="block w-full h-auto max-h-80 object-contain"
+          src={src}
+          alt={alt}
+          onError={() => setFailed(true)}
+        />
+      )}
+    </figure>
+  );
+}
 
 export  function GuideDialog({ open, setOpen }) {
   const navigate = useNavigate();
@@ -147,10 +171,9 @@ const downloadExtensionZip = async () => {
 
                 {/* Image Placeholder */}
                 <div className="w-full bg-gray-200 rounded-xl flex items-center justify-center p-4">
-  <img
-    className="max-w-full max-h-80 object-contain"
-    src="/Screenshot1.png"
-    alt="Screenshot 1"
+  <GuideScreenshot
+    src={installationScreenshot}
+    alt="Chrome extension installation showing Developer mode and Load unpacked"
   />
 </div>
 
@@ -178,9 +201,9 @@ const downloadExtensionZip = async () => {
                 <p className="text-gray-600">Once the analysis is done it will be available both within the extension and on this site(For a more comprehensive view)
 </p>
                 {/* Image Placeholder */}
-<div className="w-full bg-gray-200 rounded-xl flex flex-col md:flex-row items-center justify-center gap-4 p-4">
-  <img className="max-w-full max-h-80 object-contain" src="/Screenshot2.png" alt="Screenshot 2" />
-  <img className="max-w-full max-h-80 object-contain" src="/Screenshot3.png" alt="Screenshot 3" />
+<div className="w-full bg-gray-200 rounded-xl grid grid-cols-1 gap-4 p-4">
+  <GuideScreenshot src={manualCaptureScreenshot} alt="SocialInsight extension manual post capture example" />
+  <GuideScreenshot src={automaticCaptureScreenshot} alt="SocialInsight extension automatic post capture example" />
 </div>
 
 
