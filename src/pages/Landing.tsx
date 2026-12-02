@@ -612,7 +612,9 @@ function FooterCTA({
   onBookConsultation: () => void
 }) {
   const currentYear = new Date().getFullYear()
-  const [guideOpen, setGuideOpen] = useState(false)
+  const [guideOpen, setGuideOpen] = useState(
+    () => new URLSearchParams(window.location.search).get('extension') === 'guide'
+  )
 
   return (
     <footer className="overflow-hidden" style={{ backgroundColor: '#222222' }}>

@@ -2,7 +2,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route, useNavigate } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate, useNavigate } from "react-router-dom";
 import { Layout } from "./components/Layout";
 import Landing from "./pages/Landing";
 import Dashboard from "./pages/Dashboard";
@@ -44,6 +44,10 @@ function AppRoutes() {
     <Routes>
       {/* PUBLIC */}
       <Route path="/" element={<Landing />} />
+      <Route
+        path="/downloads/socialinsight-chrome-extension.zip"
+        element={<Navigate to="/?extension=guide" replace />}
+      />
       <Route path="/auth" element={<Auth />} />
       <Route path="/general-analysis" element={<GeneralAnalysis />} />
      
