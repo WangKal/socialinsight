@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-exec npm ci
+# package.json currently targets a newer Vite release than the checked-in
+# package-lock.json. Install from the manifest without mutating that lockfile.
+exec npm install --no-package-lock
