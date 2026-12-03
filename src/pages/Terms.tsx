@@ -14,7 +14,7 @@ const privacySections: LegalSection[] = [
     id: "privacy-introduction",
     title: "1. Introduction",
     paragraphs: [
-      "SocialInsight is an audience intelligence platform provided by Servitium Enterprise. This Privacy Policy explains how we collect, use, store and protect information when you use our website, browser extension and related services.",
+      "SocialInsight is an audience intelligence platform provided by Databridge Analytics. This Privacy Policy explains how we collect, use, store and protect information when you use our website, browser extension and related services.",
       "By using SocialInsight, you acknowledge the practices described in this policy.",
     ],
   },
@@ -172,7 +172,7 @@ const termsSections: LegalSection[] = [
     id: "intellectual-property",
     title: "9. Intellectual property",
     paragraphs: [
-      "SocialInsight, including its software, interface, branding and original content, is owned by Servitium Enterprise or its licensors. These terms grant you a limited, non-exclusive and revocable right to use the service.",
+      "SocialInsight, including its software, interface, branding and original content, is owned by Databridge Analytics or its licensors. These terms grant you a limited, non-exclusive and revocable right to use the service.",
       "You retain rights to content you lawfully submit. You grant us the limited permission required to process that content and provide the requested service.",
     ],
   },
@@ -181,7 +181,7 @@ const termsSections: LegalSection[] = [
     title: "10. Disclaimers and liability",
     paragraphs: [
       "The service is provided on an “as is” and “as available” basis. To the extent permitted by law, we disclaim implied warranties and do not guarantee uninterrupted availability, complete accuracy or fitness for a particular purpose.",
-      "To the maximum extent permitted by law, Servitium Enterprise will not be liable for indirect, incidental, special or consequential loss arising from use of the service, source content, third-party platforms or decisions based on analysis results.",
+      "To the maximum extent permitted by law, Databridge Analytics will not be liable for indirect, incidental, special or consequential loss arising from use of the service, source content, third-party platforms or decisions based on analysis results.",
     ],
   },
   {
