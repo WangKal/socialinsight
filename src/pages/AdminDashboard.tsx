@@ -1,7 +1,7 @@
 
 import { motion, AnimatePresence } from "motion/react";
 import { useNavigate } from "react-router-dom";
-import { Shield, Users, DollarSign, BarChart3, MessageSquare, Settings, Plus, X, Link as LinkIcon ,ClipboardList,CalendarDays} from "lucide-react";
+import { Shield, Users, DollarSign, BarChart3, MessageSquare, Settings, Plus, X, Link as LinkIcon ,ClipboardList,CalendarDays, Newspaper} from "lucide-react";
 import { useState , useEffect } from "react";
 import { Button } from "../components/ui/button";
 import { AdminUserManagement } from "../components/AdminUserManagement";
@@ -10,6 +10,7 @@ import { AdminManagement } from "../components/AdminManagement";
 import { AdminRequests } from "../components/AdminRequests";
 import { DailySOP } from "../components/DailySOP";
 import { AdminConsultations } from "../components/AdminConsultations";
+import { AdminBlogManagement } from "../components/AdminBlogManagement";
 import {useAuth } from "@/hooks/use-auth"
 
 import { useQuery } from "@tanstack/react-query";
@@ -21,7 +22,7 @@ import {
 } from "@/services/socialEcho";
 
 
-type TabType = "overview" | "users" | "payments" | "admins" | "requests" | "consultations";;
+type TabType = "overview" | "users" | "payments" | "admins" | "requests" | "sops" | "consultations" | "blog";
 
 interface AddCreditsDialogProps {
   isOpen: boolean;
@@ -319,6 +320,7 @@ useEffect(() => {
             { id: "requests", label: "Requests", icon: LinkIcon },
             { id: "sops", label: "Daily Sop", icon: ClipboardList },
             {id: "consultations", label: "Consultations", icon: CalendarDays},
+            {id: "blog", label: "Insights", icon: Newspaper},
           ].map((tab) => {
             const Icon = tab.icon;
             return (
@@ -443,6 +445,9 @@ useEffect(() => {
           {currentTab === "consultations" && (
   <AdminConsultations />
 )}
+          {currentTab === "blog" && (
+            <AdminBlogManagement />
+          )}
         </motion.div>
       </div>
 

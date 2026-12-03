@@ -3,6 +3,8 @@ import { ArrowLeft, ArrowRight, Clock3 } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
 import { AuthButtons } from "@/components/AuthButtons";
 import { MobileBrand } from "@/components/MobileBrand";
+import { useQuery } from "@tanstack/react-query";
+import { getPublishedBlogPosts } from "@/services/blog";
 
 type BlogPost = {
   slug: string;
@@ -214,8 +216,6 @@ const posts: BlogPost[] = [
   },
 ];
 
-const categories = ["All", ...Array.from(new Set(posts.map((post) => post.category)))];
-
 function PublicHeader() {
   return (
     <header
@@ -281,16 +281,29 @@ function ArticleCard({ post, index }: { post: BlogPost; index: number }) {
   );
 }
 
-function BlogIndex() {
+function BlogIndex({ blogPosts }: { blogPosts: BlogPost[] }) {
   const [activeCategory, setActiveCategory] = useState("All");
-  const featured = posts[0];
+  const featured = blogPosts[0];
+  const categories = ["All", ...Array.from(new Set(blogPosts.map((post) => post.category)))];
   const visiblePosts = useMemo(
     () =>
       activeCategory === "All"
-        ? posts.slice(1)
-        : posts.filter((post) => post.category === activeCategory),
-    [activeCategory],
+        ? blogPosts.slice(1)
+        : blogPosts.filter((post) => post.category === activeCategory),
+    [activeCategory, blogPosts],
   );
+
+  if (!featured) {
+    return (
+      <main className="safe-landing-content flex min-h-[70vh] items-center justify-center bg-[#F7F7F7] px-6">
+        <div className="max-w-lg text-center">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#C2622A]">Ideas & intelligence</p>
+          <h1 className="mt-4 text-4xl font-bold text-[#222222]">New perspectives are on the way.</h1>
+          <p className="mt-4 text-[#666666]">Our next audience intelligence articles are currently being prepared.</p>
+        </div>
+      </main>
+    );
+  }
 
   return (
     <>
@@ -454,7 +467,13 @@ function ArticleView({ post }: { post: BlogPost }) {
 
 export default function Blog() {
   const { slug } = useParams();
-  const post = slug ? posts.find((item) => item.slug === slug) : undefined;
+  const { data: managedPosts } = useQuery({
+    queryKey: ["blog-posts"],
+    queryFn: getPublishedBlogPosts,
+    retry: 1,
+  });
+  const blogPosts = managedPosts ?? posts;
+  const post = slug ? blogPosts.find((item) => item.slug === slug) : undefined;
 
   return (
     <div style={{ fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
@@ -470,7 +489,7 @@ export default function Blog() {
             </Link>
           </div>
         </main>
-      ) : post ? <ArticleView post={post} /> : <BlogIndex />}
+      ) : post ? <ArticleView post={post} /> : <BlogIndex blogPosts={blogPosts} />}
       <footer className="border-t border-white/10 bg-[#222222]">
         <div className="mx-auto flex max-w-6xl flex-col gap-5 px-6 py-8 text-xs text-[#999999] sm:flex-row sm:items-center sm:justify-between">
           <span>© {new Date().getFullYear()} SocialInsight. All rights reserved.</span>
