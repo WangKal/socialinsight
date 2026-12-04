@@ -15,6 +15,7 @@ type BlogPost = {
   readTime: string;
   intro: string;
   sections: Array<{ heading: string; paragraphs: string[] }>;
+  coverImageUrl?: string;
 };
 
 const posts: BlogPost[] = [
@@ -246,6 +247,12 @@ function ArticleCard({ post, index }: { post: BlogPost; index: number }) {
         className="relative h-44 overflow-hidden border-b border-[#E5E5E5] p-6"
         style={{ background: index % 2 === 0 ? "#222222" : "#F3E9E3" }}
       >
+        {post.coverImageUrl && (
+          <>
+            <img src={post.coverImageUrl} alt="" className="absolute inset-0 h-full w-full object-cover" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/15 to-black/20" />
+          </>
+        )}
         <div className="absolute -right-8 -top-10 h-36 w-36 rounded-full border border-[#C2622A]/40" />
         <div className="absolute -right-2 -top-5 h-24 w-24 rounded-full border border-[#C2622A]/60" />
         <div className="absolute bottom-5 left-6 flex items-end gap-1">
@@ -257,7 +264,7 @@ function ArticleCard({ post, index }: { post: BlogPost; index: number }) {
             />
           ))}
         </div>
-        <span className={`relative z-10 text-[11px] font-semibold uppercase tracking-[0.18em] ${index % 2 === 0 ? "text-[#E8835A]" : "text-[#9F4920]"}`}>
+        <span className={`relative z-10 text-[11px] font-semibold uppercase tracking-[0.18em] ${post.coverImageUrl || index % 2 === 0 ? "text-[#FFD0BC]" : "text-[#9F4920]"}`}>
           {post.category}
         </span>
       </div>
@@ -333,6 +340,12 @@ function BlogIndex({ blogPosts }: { blogPosts: BlogPost[] }) {
             className="group grid overflow-hidden rounded-3xl border border-[#E5E5E5] bg-[#FAFAFA] lg:grid-cols-2"
           >
             <div className="relative min-h-[320px] overflow-hidden bg-[#222222] p-8 sm:p-12">
+              {featured.coverImageUrl && (
+                <>
+                  <img src={featured.coverImageUrl} alt="" className="absolute inset-0 h-full w-full object-cover" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-black/30" />
+                </>
+              )}
               <div className="absolute -bottom-32 -right-20 h-80 w-80 rounded-full border border-[#C2622A]/50" />
               <div className="absolute -bottom-20 -right-4 h-56 w-56 rounded-full border border-[#E8835A]/50" />
               <div className="absolute right-14 top-12 grid grid-cols-4 gap-3 opacity-75">
@@ -433,6 +446,13 @@ function ArticleView({ post }: { post: BlogPost }) {
             <span className="inline-flex items-center gap-1.5"><Clock3 className="h-4 w-4" />{post.readTime}</span>
           </div>
           <p className="mt-10 border-l-2 border-[#C2622A] pl-6 text-lg leading-relaxed text-[#555555] sm:text-xl">{post.intro}</p>
+          {post.coverImageUrl && (
+            <img
+              src={post.coverImageUrl}
+              alt=""
+              className="mt-12 aspect-[16/9] w-full rounded-3xl object-cover shadow-lg"
+            />
+          )}
         </header>
         <div className="mx-auto mt-14 max-w-4xl px-6">
           <div className="rounded-3xl border border-[#E5E5E5] bg-white px-6 py-10 sm:px-12 sm:py-14">

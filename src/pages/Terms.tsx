@@ -11,89 +11,99 @@ type LegalSection = {
 
 const privacySections: LegalSection[] = [
   {
-    id: "privacy-introduction",
-    title: "1. Introduction",
+    id: "privacy-overview",
+    title: "1. Overview and our role",
     paragraphs: [
-      "SocialInsight is an audience intelligence platform provided by Databridge Analytics. This Privacy Policy explains how we collect, use, store and protect information when you use our website, browser extension and related services.",
-      "By using SocialInsight, you acknowledge the practices described in this policy.",
+      "Databridge Analytics Ltd (“Databridge,” “we,” “us,” or “our”) is a company registered in the Republic of Kenya and the operator of databridge.co.ke and the SocialInsight platform at socialinsight.co.ke. We process personal data in accordance with the Data Protection Act, 2019 of the Republic of Kenya and the Data Protection (General) Regulations, 2021.",
+      "Databridge Analytics Ltd acts as Data Controller for SocialInsight customer registration, authentication, seat and token billing records, platform security logs, and our proprietary de-identification and narrative synthesis architecture.",
+      "Where an agency or enterprise customer enters research keywords, initiates manual scrolling and instructs SocialInsight to generate a report for its own mandate, Databridge Analytics Ltd acts as a Data Processor and processes captured public text on that customer's documented instructions to produce de-identified reports.",
     ],
   },
   {
-    id: "information-we-collect",
-    title: "2. Information we collect",
-    paragraphs: ["We collect only the information reasonably required to provide and improve the service."],
+    id: "data-we-collect",
+    title: "2. Categories of data we collect",
+    paragraphs: [
+      "We apply strict data minimisation across SocialInsight and collect only what is required to deliver the service.",
+    ],
     bullets: [
-      "Account information, including your name, email address and organisation.",
-      "Public content submitted for analysis, such as posts, replies, URLs and timestamps.",
-      "Usage information, including analysis history, credit usage and feature interactions.",
-      "Technical information, such as browser type, device information, IP address and service logs.",
-      "Information you provide when requesting a demonstration, support or other communication.",
+      "Customer account and billing data: name, work email address, agency or company name, hashed password credentials, seat or token balances, and payment transaction references. We do not store raw card numbers or M-Pesa PINs.",
+      "Research query parameters: target keywords, selected platform (X, Facebook or TikTok), and analysis duration entered in the browser extension or web dashboard.",
+      "Public discourse text: unstructured text from publicly visible posts and comment threads captured during your active manual scrolling sessions for generating aggregated Intelligence Reports, “Why” Diagnosis Reports and Topic Clusters.",
     ],
   },
   {
-    id: "how-we-use-information",
-    title: "3. How we use information",
+    id: "extension-operation",
+    title: "3. Browser extension operation and de-identification",
+    paragraphs: [
+      "The SocialInsight browser extension activates only after you sign in, enter research parameters, navigate to a supported platform and manually scroll through publicly visible comment feeds.",
+      "SocialInsight does not display usernames, handles, profile photos or commenter identities in reports. Account handles, profile URLs and direct contact identifiers such as inline mentions, email addresses and phone numbers are stripped or redacted before narrative synthesis. Reports are produced as aggregated thematic clusters and explanations rather than identifiable transcripts.",
+      "Extension data is used solely to provide and improve user-facing narrative analytics and reporting features. We never sell extension data, transfer it to data brokers, or use it for targeted advertising, creditworthiness evaluation or lending decisions.",
+    ],
     bullets: [
-      "Provide, operate and maintain SocialInsight.",
-      "Process public conversation data and generate audience intelligence.",
-      "Authenticate accounts, manage subscriptions, credits and payments.",
-      "Respond to support requests and communicate important service updates.",
-      "Improve product performance, reliability, safety and user experience.",
-      "Comply with legal obligations and protect the rights of our users and organisation.",
+      "The extension never collects private direct messages, inbox threads, or non-public or closed-group content.",
+      "The extension never collects social media passwords, session cookies, or third-party authentication tokens.",
+      "The extension never collects financial, banking, health, or browsing history unrelated to your active capture session.",
     ],
   },
   {
-    id: "public-platform-data",
-    title: "4. Public platform data",
+    id: "lawful-basis",
+    title: "4. Lawful basis and purpose of processing",
     paragraphs: [
-      "SocialInsight analyses publicly accessible content from supported third-party platforms. This may include public usernames, posts, replies, engagement information and timestamps.",
-      "We do not control the accuracy, continued availability or privacy practices of third-party platforms. Content may be changed or removed by its original author or platform.",
+      "Under Section 30 of the Kenya Data Protection Act, Databridge Analytics Ltd processes data where necessary to perform our contract with you, pursue legitimate interests safeguarded by de-identification, and comply with legal obligations.",
+    ],
+    bullets: [
+      "Contractual necessity: to authenticate accounts, administer subscriptions and token balances, and deliver requested reports.",
+      "Legitimate interests: to transform publicly visible, de-identified social discourse into aggregated narrative intelligence for lawful research and communications auditing.",
+      "Legal compliance: to satisfy Kenyan tax, accounting and statutory recordkeeping obligations.",
     ],
   },
   {
-    id: "sharing",
-    title: "5. How information is shared",
+    id: "sub-processors",
+    title: "5. Sub-processors and cross-border transfers",
     paragraphs: [
-      "We do not sell or rent personal information. We may share information with trusted service providers that help us host, secure, operate or process payments for the service. These providers may only use information as required to perform services for us.",
-      "We may also disclose information where required by law, to enforce our agreements, or to protect the rights, safety and security of SocialInsight, our users or others.",
+      "Databridge Analytics Ltd uses vetted providers for cloud hosting, database infrastructure, payment processing and Large Language Model inference, including services such as OpenRouter and Amazon Bedrock, to cluster topics and diagnose narrative sentiment.",
+      "Some cloud and inference servers may be outside Kenya. In accordance with Section 48 of the Kenya Data Protection Act, direct identifiers are stripped or redacted before text batches are transmitted. Data is sent over encrypted TLS channels to providers bound by confidentiality, security and data-protection obligations.",
     ],
   },
   {
-    id: "retention-security",
-    title: "6. Retention and security",
+    id: "security-retention",
+    title: "6. Data security and retention",
     paragraphs: [
-      "We retain information only for as long as necessary to provide the service, satisfy legal requirements, resolve disputes and enforce agreements.",
-      "We use reasonable administrative, technical and organisational safeguards. However, no internet-based system can guarantee absolute security.",
+      "We maintain appropriate technical and organisational safeguards, including TLS encryption in transit, encryption at rest, hashed credentials, role-based access controls and environment isolation.",
+    ],
+    bullets: [
+      "Account and billing records are retained while your account is active and thereafter only for the statutory period required under Kenyan tax and company law, typically seven years.",
+      "Query logs and generated reports are retained while your account remains active so you can access historical deliverables, or permanently deleted within 30 days of a verified account-deletion request.",
     ],
   },
   {
     id: "your-rights",
-    title: "7. Your choices and rights",
+    title: "7. Your rights under the Kenya Data Protection Act",
     paragraphs: [
-      "Depending on your location, you may have the right to request access to, correction of, or deletion of your personal information. You may also object to or request limits on certain processing.",
-      "You can sign out of your account, remove the browser extension or contact us to exercise an applicable right. We may need to verify your identity before completing a request.",
+      "Subject to statutory exemptions, you have the following rights. To exercise any right, email hello@databridge.co.ke. We may verify your identity and will respond within the statutory timelines in the Data Protection (General) Regulations, 2021.",
+    ],
+    bullets: [
+      "To be informed about how your personal data is collected and processed.",
+      "To access a copy of personal data Databridge Analytics Ltd holds about you.",
+      "To rectify inaccurate or incomplete account details.",
+      "To request erasure where there is no lawful ground for continued retention.",
+      "To object to or restrict processing in prescribed circumstances.",
+      "To receive account data you provided in a structured, machine-readable format.",
     ],
   },
   {
-    id: "cookies",
-    title: "8. Cookies and local storage",
+    id: "complaints",
+    title: "8. Complaints to the ODPC",
     paragraphs: [
-      "We use cookies and browser storage for authentication, session management, preferences and essential service functionality. Disabling these technologies may prevent parts of SocialInsight from working correctly.",
+      "If you believe your data protection rights have been infringed and we have not resolved your concern satisfactorily, you may lodge a complaint with the Office of the Data Protection Commissioner of the Republic of Kenya at www.odpc.go.ke or P.O. Box 30920-00100, Nairobi, Kenya.",
     ],
   },
   {
-    id: "children-changes",
-    title: "9. Children and policy changes",
+    id: "privacy-updates-contact",
+    title: "9. Updates and privacy contact",
     paragraphs: [
-      "SocialInsight is not intended for children under 18, and we do not knowingly collect their personal information.",
-      "We may update this policy as the service or applicable requirements change. The latest version will always appear on this page with its effective date.",
-    ],
-  },
-  {
-    id: "privacy-contact",
-    title: "10. Contact us",
-    paragraphs: [
-      "For privacy questions or requests, contact support@servitium.enterprise.",
+      "Databridge Analytics Ltd may update this Privacy Policy to reflect changes to SocialInsight or Kenyan law. Material changes will be communicated by email or an in-app notice before taking effect.",
+      "For privacy questions, data-rights requests or support, contact Databridge Analytics Ltd at hello@databridge.co.ke.",
     ],
   },
 ];
@@ -101,102 +111,97 @@ const privacySections: LegalSection[] = [
 const termsSections: LegalSection[] = [
   {
     id: "terms-acceptance",
-    title: "1. Acceptance of terms",
+    title: "1. Acceptance of Terms",
     paragraphs: [
-      "These Terms & Conditions govern your access to and use of SocialInsight. By creating an account, installing the browser extension or using the service, you agree to these terms. If you do not agree, do not use the service.",
+      "These Terms of Service form a legally binding contract between Databridge Analytics Ltd, a company incorporated under the Companies Act, 2015 of the Republic of Kenya and operating SocialInsight at socialinsight.co.ke (“Databridge,” “we,” “us,” or “our”), and the person or entity using our services (“Customer,” “you,” or “your”).",
+      "By creating an account, logging in through the browser extension, purchasing seats or tokens, or accessing the web platform, you confirm that you have read, understood and agreed to these Terms and our Privacy Policy. If you accept on behalf of an organisation, you represent that you have authority to bind it. If you do not agree, uninstall the extension and discontinue use.",
     ],
   },
   {
     id: "service-description",
-    title: "2. Service description",
+    title: "2. Services and user-initiated workflow",
     paragraphs: [
-      "SocialInsight provides tools for capturing and analysing publicly accessible digital conversations. Features may include sentiment analysis, narrative intelligence, topic detection, audience insights, reporting and promotional analysis.",
-      "We may improve, change, suspend or discontinue parts of the service. We will make reasonable efforts to communicate material changes where appropriate.",
+      "SocialInsight is a narrative auditing and audience intelligence product owned and operated by Databridge Analytics Ltd. It transforms publicly visible social media discourse into aggregated, de-identified analytical outputs, including Intelligence Reports, “Why” Diagnosis Reports and Topic Clusters.",
+      "Data capture is strictly human-driven and user-initiated. You sign in, specify target keywords, platform and duration, navigate to the selected platform, and manually scroll publicly visible posts and comments. The extension captures visible public comment text only during that active scrolling.",
+      "The extension does not covertly scrape in the background, automate scrolling or input, bypass authentication walls, paywalls or private-account restrictions. SocialInsight is designed for thematic and narrative diagnosis, not individual profiling, and excludes commenter identities from reports.",
     ],
   },
   {
-    id: "accounts",
-    title: "3. Accounts and security",
+    id: "customer-obligations",
+    title: "3. Customer obligations and acceptable use",
+    paragraphs: [
+      "You may use SocialInsight only for lawful business intelligence, communications research, brand auditing and strategic analysis, and only on publicly accessible pages and comment threads. Use on private groups, locked profiles, direct-message inboxes or restricted feeds is prohibited.",
+      "Your activity on X, Facebook, TikTok or any other third-party platform remains governed by that platform's terms. You are responsible for ensuring that your browsing and use of SocialInsight comply with applicable laws and platform rules.",
+    ],
     bullets: [
-      "Provide accurate account information and keep it up to date.",
-      "Keep your credentials confidential and do not share access without authorisation.",
-      "Notify us promptly if you suspect unauthorised account activity.",
-      "Accept responsibility for activity performed through your account.",
+      "Do not reverse-engineer, de-anonymise, re-identify or trace a report or insight to an individual commenter or account.",
+      "Do not use the service for surveillance, doxxing, harassment, targeted direct marketing, spam, credit or lending decisions, employment screening or unlawful profiling.",
+      "Do not decompile, disassemble, reverse-engineer or extract source code, system prompts, parsing rules or underlying datasets.",
+      "Do not resell, sublicense or white-label access without a separate written agreement signed by Databridge Analytics Ltd.",
     ],
   },
   {
-    id: "acceptable-use",
-    title: "4. Acceptable use",
-    paragraphs: ["You may only use SocialInsight lawfully and for content you are permitted to access or analyse. You must not:"],
-    bullets: [
-      "Use the service to violate privacy, intellectual property or other legal rights.",
-      "Attempt to bypass security, access restrictions, rate limits or platform safeguards.",
-      "Upload malicious code or interfere with the operation of the service.",
-      "Use insights to harass, discriminate against or cause harm to an individual or group.",
-      "Misrepresent analysis results or present automated findings as guaranteed facts.",
-    ],
-  },
-  {
-    id: "third-party-platforms",
-    title: "5. Third-party platforms",
+    id: "third-party-disclaimers",
+    title: "4. Independent status and third-party disclaimers",
     paragraphs: [
-      "SocialInsight is not affiliated with or endorsed by the third-party social platforms it supports. Your use of those platforms remains subject to their own terms and policies.",
-      "Platform changes may affect content availability or service functionality. We are not responsible for third-party outages, restrictions, removed content or inaccurate source data.",
+      "SocialInsight is an independent product operated by Databridge Analytics Ltd. Neither Databridge Analytics Ltd nor SocialInsight is affiliated, associated, authorised, endorsed by, sponsored by or officially connected with Meta Platforms, Inc., X Corp., ByteDance Ltd. or their affiliates. Third-party names and marks belong to their respective owners.",
     ],
   },
   {
-    id: "analysis",
-    title: "6. Analysis and decision-making",
+    id: "fees",
+    title: "5. Fees, subscriptions, tokens and payments",
     paragraphs: [
-      "Audience intelligence and automated analysis are provided for informational purposes. Results may contain errors, omissions or uncertainty and should be reviewed in context.",
-      "You remain responsible for decisions made using SocialInsight and should apply appropriate human judgement, particularly in legal, employment, financial, public policy or other high-impact contexts.",
-    ],
-  },
-  {
-    id: "payments",
-    title: "7. Credits, payments and refunds",
-    paragraphs: [
-      "Paid features may be offered through subscriptions or usage credits. Current pricing, currency, limits and renewal terms will be displayed before purchase.",
-      "Payments may be processed by third-party providers. Unless required by law, refunds are discretionary and generally limited to verified technical failures or billing errors.",
-    ],
-  },
-  {
-    id: "promotions",
-    title: "8. Promotion features",
-    paragraphs: [
-      "Promotion tools may help analyse public participation or apply creator-defined winner criteria. Promotion creators are solely responsible for legality, rules, communications, winner verification and prize fulfilment.",
-      "SocialInsight does not guarantee a promotion, participant, prize or transaction and is not responsible for disputes between creators and participants.",
+      "Access is governed by the plan shown at checkout or in an Order Form, including agency or team seat subscriptions billed monthly in advance, standalone diagnosis reports, and pay-as-you-go tokens purchased in advance.",
+      "Payments, invoices and statutory tax receipts are issued under Databridge Analytics Ltd. Except where Kenyan consumer law requires otherwise, subscription fees, standalone report fees and consumed tokens are non-refundable once processing begins or a report is generated. Unused pay-as-you-go tokens remain valid for 12 months unless your account is terminated for breach.",
+      "Fees exclude VAT, withholding tax and other statutory levies. We may suspend access if an undisputed amount remains unpaid more than seven days after it is due. Unjustified chargebacks after consuming tokens or downloading reports may result in termination, license revocation and recovery of the disputed amount and reasonable costs.",
     ],
   },
   {
     id: "intellectual-property",
-    title: "9. Intellectual property",
+    title: "6. Intellectual property and report licensing",
     paragraphs: [
-      "SocialInsight, including its software, interface, branding and original content, is owned by Databridge Analytics or its licensors. These terms grant you a limited, non-exclusive and revocable right to use the service.",
-      "You retain rights to content you lawfully submit. You grant us the limited permission required to process that content and provide the requested service.",
+      "Databridge Analytics Ltd retains all rights in the Services, including software code, browser-extension architecture, system prompts, clustering models, trade secrets, copyrights and brand marks associated with SocialInsight and Databridge.",
+      "Subject to full payment and compliance with these Terms, Databridge Analytics Ltd grants you a worldwide, perpetual, non-exclusive and non-transferable license to download, reproduce and use generated reports for internal business purposes and client advisory deliverables. We retain rights in underlying aggregated linguistic patterns, statistical insights and platform methodologies.",
     ],
   },
   {
     id: "disclaimers",
-    title: "10. Disclaimers and liability",
+    title: "7. Disclaimers, AI notice and force majeure",
     paragraphs: [
-      "The service is provided on an “as is” and “as available” basis. To the extent permitted by law, we disclaim implied warranties and do not guarantee uninterrupted availability, complete accuracy or fitness for a particular purpose.",
-      "To the maximum extent permitted by law, Databridge Analytics will not be liable for indirect, incidental, special or consequential loss arising from use of the service, source content, third-party platforms or decisions based on analysis results.",
+      "The Services and reports are provided “AS IS” and “AS AVAILABLE,” without express, implied or statutory warranties, including merchantability, fitness for a particular purpose and non-infringement.",
+      "Reports use probabilistic Large Language Models to interpret natural language, local slang, code-switching and sarcasm. They are analytical estimates, not guaranteed factual, financial or legal certainty. You remain responsible for decisions made using them.",
+      "We do not control third-party platforms and are not liable for incomplete capture, interruptions or degraded functionality caused by their technical or policy changes. Neither party is liable for delay or failure caused by events beyond reasonable control, excluding payment obligations.",
+    ],
+  },
+  {
+    id: "indemnification",
+    title: "8. Indemnification",
+    paragraphs: [
+      "You agree to defend, indemnify and hold harmless Databridge Analytics Ltd, its SocialInsight product division, directors, officers, employees and affiliates from third-party claims, damages, regulatory penalties, losses and reasonable legal costs arising from your breach of the acceptable-use requirements, violation of law or platform terms, or unlawful or misleading use of a report.",
+    ],
+  },
+  {
+    id: "liability",
+    title: "9. Limitation of liability",
+    paragraphs: [
+      "To the maximum extent permitted by Kenyan law, neither party is liable for indirect, incidental, special, consequential or punitive damages, or loss of profits, revenue, goodwill or data arising from these Terms or the Services.",
+      "Databridge Analytics Ltd's total cumulative liability, whether in contract, tort or otherwise, will not exceed the fees you paid for the Services during the three months immediately preceding the event giving rise to the claim, or KES 10,000 if no fees were paid. Nothing excludes liability that cannot lawfully be excluded.",
     ],
   },
   {
     id: "termination",
-    title: "11. Suspension and termination",
+    title: "10. Term and termination",
     paragraphs: [
-      "You may stop using SocialInsight at any time. We may suspend or terminate access where these terms are breached, payment is overdue, use creates security or legal risk, or continued operation is no longer practicable.",
+      "Either party may terminate these Terms on 14 days' written notice. Databridge Analytics Ltd may suspend or terminate your account immediately if you breach the acceptable-use requirements, attempt to de-anonymise data or compromise platform security. On termination, your right to use the extension and dashboard ends immediately. Provisions intended by their nature to survive termination remain in effect.",
     ],
   },
   {
-    id: "governing-contact",
-    title: "12. General terms and contact",
+    id: "governing-law",
+    title: "11. Governing law, disputes and contact",
     paragraphs: [
-      "If any provision is found unenforceable, the remaining provisions continue in effect. A failure to enforce a provision is not a waiver of it. These terms form the entire agreement concerning your use of SocialInsight unless a separate written agreement applies.",
-      "For questions about these terms, contact support@servitium.enterprise.",
+      "These Terms are governed by the laws of the Republic of Kenya. A dispute must first be referred to good-faith negotiation for 14 days.",
+      "A claim within the monetary jurisdiction of the Small Claims Court of Kenya will be resolved before the Small Claims Court in Nairobi. A larger commercial dispute will be finally resolved by a single-arbitrator proceeding in Nairobi administered by the Nairobi Centre for International Arbitration under its then-current rules, in English.",
+      "For legal, billing or support questions, contact Databridge Analytics Ltd at hello@databridge.co.ke.",
     ],
   },
 ];

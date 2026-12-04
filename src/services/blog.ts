@@ -19,6 +19,7 @@ export type BlogPost = {
   sections: BlogSection[];
   status: "draft" | "published";
   featured: boolean;
+  coverImageUrl: string;
 };
 
 type BlogPostRow = {
@@ -33,6 +34,7 @@ type BlogPostRow = {
   sections: BlogSection[] | null;
   status: "draft" | "published";
   featured: boolean;
+  cover_image_url: string | null;
 };
 
 export type BlogPostInput = Omit<BlogPost, "id" | "date" | "readTime">;
@@ -58,10 +60,11 @@ const mapPost = (post: BlogPostRow): BlogPost => ({
   sections: Array.isArray(post.sections) ? post.sections : [],
   status: post.status,
   featured: post.featured,
+  coverImageUrl: post.cover_image_url ?? "",
 });
 
 const selectFields =
-  "id, slug, category, title, excerpt, published_at, read_time_minutes, intro, sections, status, featured";
+  "id, slug, category, title, excerpt, published_at, read_time_minutes, intro, sections, status, featured, cover_image_url";
 
 export async function getPublishedBlogPosts() {
   const { data, error } = await supabase
@@ -97,6 +100,7 @@ export async function saveBlogPost(post: BlogPostInput, id?: string) {
     sections: post.sections,
     status: post.status,
     featured: post.featured,
+    cover_image_url: post.coverImageUrl || null,
     updated_at: new Date().toISOString(),
   };
 
@@ -118,4 +122,15 @@ export async function saveBlogPost(post: BlogPostInput, id?: string) {
 export async function deleteBlogPost(id: string) {
   const { error } = await supabase.from("blog_posts").delete().eq("id", id);
   if (error) throw error;
+}
+
+export async function uploadBlogCover(file: File) {
+  const extension = file.name.split(".").pop()?.toLowerCase() || "jpg";
+  const path = `${crypto.randomUUID()}.${extension}`;
+  const { error } = await supabase.storage
+    .from("blog-covers")
+    .upload(path, file, { cacheControl: "3600", upsert: false });
+
+  if (error) throw error;
+  return supabase.storage.from("blog-covers").getPublicUrl(path).data.publicUrl;
 }

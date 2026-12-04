@@ -7,10 +7,12 @@ import {
   Edit3,
   Eye,
   FileText,
+  Image as ImageIcon,
   Plus,
   Save,
   Sparkles,
   Trash2,
+  Upload,
   X,
 } from "lucide-react";
 import { toast } from "sonner";
@@ -25,6 +27,7 @@ import {
   deleteBlogPost,
   getAdminBlogPosts,
   saveBlogPost,
+  uploadBlogCover,
 } from "@/services/blog";
 
 const emptyPost = (): BlogPostInput => ({
@@ -38,6 +41,7 @@ const emptyPost = (): BlogPostInput => ({
   sections: [{ heading: "", paragraphs: [""] }],
   status: "draft",
   featured: false,
+  coverImageUrl: "",
 });
 
 const slugify = (value: string) =>
@@ -55,6 +59,7 @@ export function AdminBlogManagement() {
   const [editingId, setEditingId] = useState<string | null>(null);
   const [form, setForm] = useState<BlogPostInput | null>(null);
   const [search, setSearch] = useState("");
+  const [isUploadingCover, setIsUploadingCover] = useState(false);
 
   const { data: posts = [], isLoading, error } = useQuery({
     queryKey: ["admin-blog-posts"],
@@ -111,6 +116,7 @@ export function AdminBlogManagement() {
       sections: post.sections,
       status: post.status,
       featured: post.featured,
+      coverImageUrl: post.coverImageUrl,
     });
   };
 
@@ -142,6 +148,29 @@ export function AdminBlogManagement() {
       return;
     }
     saveMutation.mutate({ post: form, id: editingId ?? undefined });
+  };
+
+  const handleCoverUpload = async (file?: File) => {
+    if (!file || !form) return;
+    if (!file.type.startsWith("image/")) {
+      toast.error("Choose an image file.");
+      return;
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      toast.error("Cover images must be 5 MB or smaller.");
+      return;
+    }
+
+    setIsUploadingCover(true);
+    try {
+      const coverImageUrl = await uploadBlogCover(file);
+      setForm((current) => current ? { ...current, coverImageUrl } : current);
+      toast.success("Cover image uploaded");
+    } catch (uploadError) {
+      toast.error(errorMessage(uploadError));
+    } finally {
+      setIsUploadingCover(false);
+    }
   };
 
   if (form) {
@@ -275,6 +304,57 @@ export function AdminBlogManagement() {
 
           <aside className="space-y-6">
             <div className="rounded-2xl border border-[#E5E5E5] p-5">
+              <h3 className="font-bold text-[#222]">Cover image</h3>
+              <p className="mt-1 text-xs leading-relaxed text-[#777]">
+                Recommended: 1600 × 900 pixels, JPG, PNG or WebP.
+              </p>
+              <div className="mt-4 overflow-hidden rounded-xl border border-[#E5E5E5] bg-[#F7F7F7]">
+                {form.coverImageUrl ? (
+                  <img
+                    src={form.coverImageUrl}
+                    alt=""
+                    className="aspect-video w-full object-cover"
+                  />
+                ) : (
+                  <div className="flex aspect-video flex-col items-center justify-center text-[#999]">
+                    <ImageIcon className="h-8 w-8" />
+                    <span className="mt-2 text-xs font-medium">No cover selected</span>
+                  </div>
+                )}
+              </div>
+              <div className="mt-4 flex gap-2">
+                <Label
+                  htmlFor="post-cover"
+                  className="inline-flex h-9 flex-1 cursor-pointer items-center justify-center gap-2 rounded-md bg-[#222] px-3 text-xs font-semibold text-white hover:bg-[#333]"
+                >
+                  <Upload className="h-3.5 w-3.5" />
+                  {isUploadingCover ? "Uploading…" : form.coverImageUrl ? "Replace image" : "Upload image"}
+                </Label>
+                <input
+                  id="post-cover"
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp,image/gif"
+                  disabled={isUploadingCover}
+                  onChange={(event) => {
+                    void handleCoverUpload(event.target.files?.[0]);
+                    event.target.value = "";
+                  }}
+                  className="sr-only"
+                />
+                {form.coverImageUrl && (
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    onClick={() => setForm({ ...form, coverImageUrl: "" })}
+                  >
+                    Remove
+                  </Button>
+                )}
+              </div>
+            </div>
+
+            <div className="rounded-2xl border border-[#E5E5E5] p-5">
               <h3 className="mb-5 font-bold text-[#222]">Publishing</h3>
               <div className="space-y-5">
                 <div className="space-y-2">
@@ -381,9 +461,13 @@ export function AdminBlogManagement() {
           <div className="divide-y divide-[#EDEDED]">
             {visiblePosts.map((post) => (
               <article key={post.id} className="flex flex-col gap-4 p-5 transition-colors hover:bg-[#FAFAFA] md:flex-row md:items-center">
-                <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl ${post.featured ? "bg-[#C2622A] text-white" : "bg-[#F3E9E3] text-[#C2622A]"}`}>
-                  {post.featured ? <Sparkles className="h-5 w-5" /> : <FileText className="h-5 w-5" />}
-                </div>
+                {post.coverImageUrl ? (
+                  <img src={post.coverImageUrl} alt="" className="h-12 w-16 shrink-0 rounded-xl object-cover" />
+                ) : (
+                  <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl ${post.featured ? "bg-[#C2622A] text-white" : "bg-[#F3E9E3] text-[#C2622A]"}`}>
+                    {post.featured ? <Sparkles className="h-5 w-5" /> : <FileText className="h-5 w-5" />}
+                  </div>
+                )}
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
                     <span className={`rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider ${post.status === "published" ? "bg-emerald-50 text-emerald-700" : "bg-amber-50 text-amber-700"}`}>
