@@ -37,29 +37,50 @@ const queryClient = new QueryClient();
  * MAIN ROUTES COMPONENT
  * Keeps logic + routing cleanly separated
  */
+
+
+function MaintenancePage() {
+  return (
+    <div className="min-h-screen flex flex-col items-center justify-center bg-background px-6 text-center">
+      <div className="max-w-lg">
+        <h1 className="text-3xl font-bold mb-4">
+          Site Under Maintenance
+        </h1>
+
+        <p className="text-muted-foreground mb-6">
+          We're currently making improvements to our platform.
+          We'll be back shortly. Thank you for your patience.
+        </p>
+
+        <a
+          href="/"
+          className="inline-flex items-center rounded-md bg-primary px-6 py-3 text-sm font-medium text-primary-foreground"
+        >
+          Return to Homepage
+        </a>
+      </div>
+    </div>
+  );
+}
+
 function AppRoutes() {
   const navigate = useNavigate();
 
   return (
     <Routes>
-      {/* PUBLIC */}
+      {/* PUBLIC ROUTES - REMAIN ACTIVE */}
       <Route path="/" element={<Landing />} />
-      <Route
-        path="/downloads/socialinsight-chrome-extension.zip"
-        element={<Navigate to="/?extension=guide" replace />}
-      />
+      <Route path="/terms" element={<Terms />} />
+
+      {/* TEMPORARILY DISABLED - MAINTENANCE */}
+
+      {/*
       <Route path="/auth" element={<Auth />} />
       <Route path="/general-analysis" element={<GeneralAnalysis />} />
-     
-      <Route path="/terms" element={<Terms />} />
-      <Route path="/privacy" element={<Terms />} />
       <Route path="/guide" element={<Guide />} />
-      <Route path="/blog" element={<Blog />} />
-      <Route path="/blog/:slug" element={<Blog />} />
       <Route path="/reset-password" element={<ResetPassword />} />
 
-      {/* MAIN APP */}
-       <Route path="/analytics-list/:scope" element={<Layout><AnalysesList /></Layout>} />
+      <Route path="/analytics-list/:scope" element={<Layout><AnalysesList /></Layout>} />
       <Route path="/dashboard" element={<Layout><Dashboard /></Layout>} />
       <Route path="/analytics" element={<Layout><Analytics /></Layout>} />
       <Route path="/payments" element={<Layout><Payments /></Layout>} />
@@ -68,35 +89,13 @@ function AppRoutes() {
       <Route path="/notifications" element={<Layout><Notifications /></Layout>} />
       <Route path="/admin" element={<Layout><AdminDashboard /></Layout>} />
 
-      {/* PROMOS */}
-      <Route
-  path="/admin-promos"
-  element={
-    <Layout>
-      <AdminPromos />
-    </Layout>
-  }
-/>
-<Route
-  path="/promo-create"
-  element={
-    <Layout>
-      <PromoCreate />
-    </Layout>
-  }
-/>
+      <Route path="/admin-promos" element={<Layout><AdminPromos /></Layout>} />
+      <Route path="/promo-create" element={<Layout><PromoCreate /></Layout>} />
+      <Route path="/promos" element={<Layout><PublicPromoView /></Layout>} />
+      */}
 
-
-<Route
-  path="/promos"
-  element={
-    <Layout>
-      <PublicPromoView />
-    </Layout>
-  }
-/>
-      {/* 404 */}
-      <Route path="*" element={<NotFound />} />
+      {/* ALL OTHER ROUTES SHOW MAINTENANCE */}
+      <Route path="*" element={<MaintenancePage />} />
     </Routes>
   );
 }
